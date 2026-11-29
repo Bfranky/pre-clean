@@ -43,7 +43,7 @@ export function Header() {
 
           <a
             href="#booking-form"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-control bg-brand px-4 text-sm font-bold text-base transition-opacity hover:opacity-90 dark:bg-base dark:text-brand sm:px-5 sm:text-base"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-control bg-brand px-4 text-sm font-bold text-base transition-opacity hover:opacity-90 dark:bg-base dark:text-brand sm:px-5 sm:text-[16px]"
           >
             Book now
           </a>

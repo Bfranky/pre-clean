@@ -272,7 +272,7 @@ export function BookingForm() {
     "min-h-[44px] w-full rounded-control border border-brand/35 bg-base px-3.5 py-2.5 text-brand placeholder:text-brand/50 dark:border-base/40 dark:bg-brand dark:text-base dark:placeholder:text-base/50";
 
   const pillClass = (selected: boolean) =>
-    `flex min-h-[44px] cursor-pointer items-center justify-center rounded-control border px-4 py-2.5 text-center text-sm font-bold transition-colors sm:text-base ${
+    `flex min-h-[44px] cursor-pointer items-center justify-center rounded-control border px-4 py-2.5 text-center text-sm font-bold transition-colors sm:text-[16px] ${
       selected
         ? "border-brand bg-brand text-base dark:border-base dark:bg-base dark:text-brand"
         : "border-brand/30 bg-base text-brand hover:bg-brand/5 dark:border-base/30 dark:bg-brand dark:text-base dark:hover:bg-base/10"

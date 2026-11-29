@@ -38,7 +38,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={plusJakarta.variable}>
-      <body className="min-h-screen bg-base font-sans text-base/0 text-[16px] leading-relaxed text-brand antialiased transition-colors dark:bg-brand dark:text-base sm:text-[18px]">
+      <body className="min-h-screen bg-base font-sans text-[16px] leading-relaxed text-brand antialiased transition-colors dark:bg-brand dark:text-base sm:text-[18px]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
