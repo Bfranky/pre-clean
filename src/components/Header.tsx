@@ -26,7 +26,7 @@ export function Header() {
             aria-hidden="true"
             className="flex h-9 w-9 items-center justify-center rounded-control bg-brand text-sm font-bold text-base dark:bg-base dark:text-brand"
           >
-            BF
+            PC
           </span>
           <span>{BUSINESS_CONFIG.name}</span>
         </a>
