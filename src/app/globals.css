@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Visible keyboard focus outlines using only the two theme colours */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Custom checkbox and radio accent using brand green */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #0F5C4D;
+}
+
+.dark input[type="checkbox"],
+.dark input[type="radio"] {
+  accent-color: #FFFFFF;
+}
