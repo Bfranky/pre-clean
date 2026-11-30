@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { BookingForm } from "@/components/BookingForm";
 import { FaqSection } from "@/components/FaqSection";
 import { Header } from "@/components/Header";
@@ -90,31 +91,72 @@ export default function HomePage() {
       <Header />
 
       <main>
-        {/* 2. Hero */}
-        <section className="mx-auto max-w-[920px] px-4 pb-12 pt-10 text-center sm:px-6 sm:pb-16 sm:pt-16">
-          <h1 className="text-[32px] font-bold leading-tight tracking-tight sm:text-[46px]">
-            Reliable home &amp; office cleaning, quoted clearly before we start.
-          </h1>
-          <p className="mx-auto mt-4 max-w-[640px] opacity-85">
-            {BUSINESS_CONFIG.tagline} Serving homeowners, tenants, landlords,
-            and offices across {BUSINESS_CONFIG.city}.
-          </p>
+        {/* 2. Hero Banner */}
+        <section className="mx-auto max-w-[1100px] px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12">
+          <div className="grid items-center gap-8 rounded-card border border-brand/20 bg-brand/[0.03] p-6 dark:border-base/20 dark:bg-base/[0.04] sm:p-10 lg:grid-cols-12 lg:gap-10">
+            <div className="text-center lg:col-span-6 lg:text-left">
+              <span className="inline-block rounded-full border border-brand/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider dark:border-base/30">
+                Trusted Cleaning Across {BUSINESS_CONFIG.city}
+              </span>
+              <h1 className="mt-4 text-[30px] font-bold leading-tight tracking-tight sm:text-[42px]">
+                Reliable home &amp; office cleaning, quoted clearly before we start.
+              </h1>
+              <p className="mx-auto mt-4 max-w-[560px] opacity-85 lg:mx-0">
+                {BUSINESS_CONFIG.tagline} Serving homeowners, tenants,
+                landlords, and offices across {BUSINESS_CONFIG.city}.
+              </p>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href="#booking-form"
-              className="inline-flex min-h-[48px] w-full items-center justify-center rounded-control bg-brand px-7 py-3 font-bold text-base transition-opacity hover:opacity-90 dark:bg-base dark:text-brand sm:w-auto"
-            >
-              Get a free quote
-            </a>
-            <a
-              href={quickWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] w-full items-center justify-center rounded-control border border-brand/35 px-6 py-3 font-bold transition-colors hover:bg-brand/5 dark:border-base/35 dark:hover:bg-base/10 sm:w-auto"
-            >
-              Chat on WhatsApp
-            </a>
+              <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
+                <a
+                  href="#booking-form"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-control bg-brand px-7 py-3 font-bold text-base transition-opacity hover:opacity-90 dark:bg-base dark:text-brand sm:w-auto"
+                >
+                  Get a free quote
+                </a>
+                <a
+                  href={quickWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-control border border-brand/35 px-6 py-3 font-bold transition-colors hover:bg-brand/5 dark:border-base/35 dark:hover:bg-base/10 sm:w-auto"
+                >
+                  Chat on WhatsApp
+                </a>
+              </div>
+
+              <div className="mt-7 grid grid-cols-3 gap-3 border-t border-brand/15 pt-5 text-left dark:border-base/15">
+                <div>
+                  <p className="text-sm font-bold">2-hour quotes</p>
+                  <p className="text-xs opacity-75">Clear upfront price</p>
+                </div>
+                <div>
+                  <p className="text-sm font-bold">Vetted team</p>
+                  <p className="text-xs opacity-75">Trained &amp; supervised</p>
+                </div>
+                <div>
+                  <p className="text-sm font-bold">Full supplies</p>
+                  <p className="text-xs opacity-75">Equipment included</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="relative overflow-hidden rounded-card border border-brand/20 dark:border-base/20">
+                <Image
+                  src="/hero-banner.jpg"
+                  alt="Spotless modern living space cleaned by Pro-Cleaning Service"
+                  width={1280}
+                  height={720}
+                  priority
+                  className="h-[240px] w-full object-cover sm:h-[340px] lg:h-[400px]"
+                />
+                <div className="border-t border-brand/15 bg-base/95 px-4 py-3 text-sm font-bold dark:border-base/15 dark:bg-brand/95 sm:flex sm:items-center sm:justify-between">
+                  <span>{BUSINESS_CONFIG.name}</span>
+                  <span className="block text-xs opacity-80 sm:inline">
+                    {BUSINESS_CONFIG.workingHours}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -128,10 +170,12 @@ export default function HomePage() {
               {STEPS.map((step) => (
                 <div
                   key={step.number}
-                  className="rounded-card border border-brand/25 p-6 dark:border-base/25"
+                  className="rounded-card border border-brand/25 p-6 transition-colors hover:border-brand/50 dark:border-base/25 dark:hover:border-base/50"
                 >
-                  <p className="text-sm font-bold opacity-70">{step.number}</p>
-                  <h3 className="mt-2 text-xl font-bold">{step.title}</h3>
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-control bg-brand text-sm font-bold text-base dark:bg-base dark:text-brand">
+                    {step.number}
+                  </span>
+                  <h3 className="mt-4 text-xl font-bold">{step.title}</h3>
                   <p className="mt-2 opacity-85">{step.description}</p>
                 </div>
               ))}
@@ -155,7 +199,7 @@ export default function HomePage() {
             {SERVICES.map((service) => (
               <div
                 key={service.title}
-                className="flex flex-col justify-between rounded-card border border-brand/25 p-6 dark:border-base/25"
+                className="flex flex-col justify-between rounded-card border border-brand/25 p-6 transition-colors hover:border-brand/60 hover:bg-brand/[0.03] dark:border-base/25 dark:hover:border-base/60 dark:hover:bg-base/[0.04]"
               >
                 <div>
                   <h3 className="text-xl font-bold">{service.title}</h3>

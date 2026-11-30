@@ -31,6 +31,21 @@ export function Header() {
           <span>{BUSINESS_CONFIG.name}</span>
         </a>
 
+        <nav
+          aria-label="Primary"
+          className="hidden items-center gap-6 text-sm font-bold md:flex"
+        >
+          <a href="#services" className="hover:opacity-75">
+            Services
+          </a>
+          <a href="#faq" className="hover:opacity-75">
+            FAQ
+          </a>
+          <a href="#contact" className="hover:opacity-75">
+            Contact
+          </a>
+        </nav>
+
         <div className="flex items-center gap-2 sm:gap-3">
           <button
             type="button"

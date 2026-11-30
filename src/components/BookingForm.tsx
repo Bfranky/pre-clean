@@ -68,6 +68,7 @@ export function BookingForm() {
     message: string;
     referenceId: string;
     whatsappUrl?: string;
+    mailtoUrl?: string;
   } | null>(null);
 
   const hasStartedRef = useRef(false);
@@ -234,6 +235,7 @@ export function BookingForm() {
         message: string;
         referenceId?: string;
         whatsappUrl?: string;
+        mailtoUrl?: string;
         errors?: ValidationErrors;
       };
 
@@ -258,7 +260,12 @@ export function BookingForm() {
         message: result.message,
         referenceId: result.referenceId ?? "",
         whatsappUrl: result.whatsappUrl,
+        mailtoUrl: result.mailtoUrl,
       });
+
+      if (result.whatsappUrl) {
+        window.open(result.whatsappUrl, "_blank", "noopener,noreferrer");
+      }
     } catch {
       setSubmitError(
         "Network error while sending your request. Your answers are still here — please try again."
@@ -305,6 +312,14 @@ export function BookingForm() {
                 className="inline-flex min-h-[48px] w-full items-center justify-center rounded-control bg-brand px-6 font-bold text-base transition-opacity hover:opacity-90 dark:bg-base dark:text-brand sm:w-auto"
               >
                 Send summary on WhatsApp
+              </a>
+            )}
+            {confirmation.mailtoUrl && (
+              <a
+                href={confirmation.mailtoUrl}
+                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-control border border-brand/35 px-6 font-bold transition-colors hover:bg-brand/5 dark:border-base/35 dark:hover:bg-base/10 sm:w-auto"
+              >
+                Send via Email
               </a>
             )}
             <button

@@ -1,3 +1,5 @@
+import { promises as fs } from "node:fs";
+import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import {
   formatQuoteSummaryText,
@@ -136,14 +138,53 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  const referenceId = `BF-${Date.now().toString(36).toUpperCase()}`;
+  const referenceId = `PC-${Date.now().toString(36).toUpperCase()}`;
   const summaryText = formatQuoteSummaryText(data, photos.length);
   const whatsappUrl = buildWhatsAppUrl(
     `Hello ${BUSINESS_CONFIG.name}, my reference is ${referenceId}.\n\n${summaryText}`
   );
+  const mailtoSubject = encodeURIComponent(
+    `New Cleaning Quote Request (${referenceId}) - ${data.fullName.trim()}`
+  );
+  const mailtoBody = encodeURIComponent(
+    `Reference: ${referenceId}\n\n${summaryText}`
+  );
+  const mailtoUrl = `mailto:${BUSINESS_CONFIG.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
 
-  // In production: upload `photos` to Cloudflare R2 / Cloudinary, store record in DB,
-  // and trigger owner email / WhatsApp Cloud API notification here.
+  const record = {
+    referenceId,
+    submittedAt: new Date().toISOString(),
+    notifyWhatsApp: BUSINESS_CONFIG.whatsappNumber,
+    notifyEmail: BUSINESS_CONFIG.email,
+    photoCount: photos.length,
+    photoNames: photos.map((p) => p.name),
+    ...data,
+  };
+
+  // Persist quote request to data/quotes.json (falling back to /tmp on read-only serverless hosts)
+  const candidatePaths = [
+    path.join(process.cwd(), "data", "quotes.json"),
+    path.join("/tmp", "quotes.json"),
+  ];
+  for (const filePath of candidatePaths) {
+    try {
+      await fs.mkdir(path.dirname(filePath), { recursive: true });
+      let existing: unknown[] = [];
+      try {
+        const raw = await fs.readFile(filePath, "utf8");
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) existing = parsed;
+      } catch {
+        // File does not exist yet
+      }
+      existing.push(record);
+      await fs.writeFile(filePath, JSON.stringify(existing, null, 2), "utf8");
+      break;
+    } catch {
+      // Try next writable location
+    }
+  }
+
   console.info(`[Quote Request ${referenceId}]`, {
     fullName: data.fullName,
     phone: data.phone,
@@ -152,6 +193,8 @@ export async function POST(request: NextRequest) {
     cleaningType: data.cleaningType,
     dirtLevel: data.dirtLevel,
     photoCount: photos.length,
+    notifyWhatsApp: BUSINESS_CONFIG.whatsappNumber,
+    notifyEmail: BUSINESS_CONFIG.email,
   });
 
   return NextResponse.json({
@@ -159,5 +202,6 @@ export async function POST(request: NextRequest) {
     referenceId,
     message: `Thanks, ${data.fullName.trim()}. We will contact you within ${BUSINESS_CONFIG.responseTimeframe} with your quote.`,
     whatsappUrl,
+    mailtoUrl,
   });
 }
