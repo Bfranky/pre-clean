@@ -22,10 +22,13 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ ok: true, quotes });
   } catch (err) {
     console.error("[Admin Quotes GET Error]", err);
+    const detail = err instanceof Error ? err.message : "Unknown database error";
     return NextResponse.json(
       {
         ok: false,
-        message: "Failed to load submissions from database.",
+        message: detail.includes("DATABASE_URL")
+          ? "Database not connected: add DATABASE_URL in Vercel Environment Variables and redeploy."
+          : `Failed to load submissions from database (${detail}).`,
       },
       { status: 500 }
     );
