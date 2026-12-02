@@ -346,16 +346,36 @@ export function BookingForm() {
       className="mx-auto max-w-[780px] px-4 py-12 sm:px-6 sm:py-16"
     >
       <div className="text-center">
-        <p className="text-sm font-bold uppercase tracking-wider opacity-80">
+        <span className="inline-block rounded-full border border-accent/60 bg-accent/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
           Takes about 2 minutes
-        </p>
-        <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
+        </span>
+        <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
           Request your free quote
         </h2>
-        <p className="mt-2 opacity-80">
-          Only 8 quick fields are required. Everything else helps us price more
-          accurately.
+        <p className="mx-auto mt-2 max-w-[600px] text-sm opacity-85 sm:text-base">
+          Fields marked <span className="font-bold">*</span> are required.
+          Once submitted, your request is saved to our booking sheet and opens
+          directly in WhatsApp ({BUSINESS_CONFIG.phoneDisplay}) for a reply
+          within {BUSINESS_CONFIG.responseTimeframe}.
         </p>
+
+        <div className="mt-5 grid grid-cols-5 gap-1.5 text-center text-[11px] font-bold sm:gap-2 sm:text-xs">
+          <div className="rounded-control border border-brand/25 bg-brand/[0.04] px-2 py-2 dark:border-base/25 dark:bg-base/[0.06]">
+            1. Contact *
+          </div>
+          <div className="rounded-control border border-brand/25 bg-brand/[0.04] px-2 py-2 dark:border-base/25 dark:bg-base/[0.06]">
+            2. Property *
+          </div>
+          <div className="rounded-control border border-brand/25 bg-brand/[0.04] px-2 py-2 dark:border-base/25 dark:bg-base/[0.06]">
+            3. Cleaning *
+          </div>
+          <div className="rounded-control border border-brand/25 bg-brand/[0.04] px-2 py-2 dark:border-base/25 dark:bg-base/[0.06]">
+            4. Schedule *
+          </div>
+          <div className="rounded-control border border-brand/25 bg-brand/[0.04] px-2 py-2 dark:border-base/25 dark:bg-base/[0.06]">
+            5. Extras *
+          </div>
+        </div>
       </div>
 
       <form
@@ -1326,6 +1346,47 @@ export function BookingForm() {
           </div>
         </fieldset>
 
+        {/* Explicit Live Summary before submission */}
+        <div className="rounded-card border border-accent/60 bg-accent/10 p-5 text-sm">
+          <h3 className="text-base font-bold">Quote Summary (Review before sending)</h3>
+          <dl className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+            <div>
+              <dt className="text-xs font-bold uppercase opacity-75">Contact</dt>
+              <dd className="font-bold">
+                {formData.fullName.trim() || "—"} · {formData.phone.trim() || "—"}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-bold uppercase opacity-75">Location</dt>
+              <dd className="font-bold">{formData.location.trim() || "—"}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-bold uppercase opacity-75">Service</dt>
+              <dd className="font-bold">
+                {formData.cleaningType || "—"} · {formData.propertyType || "—"} (
+                {formData.dirtLevel || "—"} dirt)
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-bold uppercase opacity-75">Schedule</dt>
+              <dd className="font-bold">
+                {formData.preferredDate || "Flexible date"} ·{" "}
+                {formData.preferredTime || "Any time"}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-bold uppercase opacity-75">Extras</dt>
+              <dd className="font-bold">
+                {formData.extras.length > 0 ? formData.extras.join(", ") : "None"}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-bold uppercase opacity-75">Photos</dt>
+              <dd className="font-bold">{photos.length} attached</dd>
+            </div>
+          </dl>
+        </div>
+
         {submitError && (
           <div
             role="alert"
@@ -1340,8 +1401,15 @@ export function BookingForm() {
           disabled={isSubmitting}
           className="min-h-[52px] w-full rounded-control bg-brand px-6 py-3.5 text-lg font-bold text-base transition-opacity hover:opacity-90 disabled:opacity-60 dark:bg-base dark:text-brand"
         >
-          {isSubmitting ? "Sending request..." : "Send request"}
+          {isSubmitting
+            ? "Saving & opening WhatsApp..."
+            : "Submit Quote & Open WhatsApp"}
         </button>
+
+        <p className="text-center text-sm opacity-80">
+          Saves your request to {BUSINESS_CONFIG.name} and opens WhatsApp (
+          {BUSINESS_CONFIG.phoneDisplay}) with your full summary.
+        </p>
 
         <p className="text-center text-sm opacity-80">
           Privacy note: Your phone number and photos are used only to prepare

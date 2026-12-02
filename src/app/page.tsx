@@ -254,13 +254,21 @@ export default function HomePage() {
               Prefer to reach us directly?
             </h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <a
-                href={BUSINESS_CONFIG.phoneHref}
-                className="flex min-h-[64px] flex-col justify-center rounded-card border border-brand/25 p-4 transition-colors hover:bg-brand/5 dark:border-base/25 dark:hover:bg-base/10"
-              >
+              <div className="flex min-h-[64px] flex-col justify-center rounded-card border border-brand/25 p-4 dark:border-base/25">
                 <span className="text-sm font-bold opacity-75">Phone</span>
-                <span className="font-bold">{BUSINESS_CONFIG.phoneDisplay}</span>
-              </a>
+                <a
+                  href={BUSINESS_CONFIG.phoneHref}
+                  className="font-bold underline-offset-2 hover:underline"
+                >
+                  {BUSINESS_CONFIG.phoneDisplay}
+                </a>
+                <a
+                  href={BUSINESS_CONFIG.secondaryPhoneHref}
+                  className="mt-0.5 font-bold underline-offset-2 hover:underline"
+                >
+                  {BUSINESS_CONFIG.secondaryPhoneDisplay}
+                </a>
+              </div>
 
               <a
                 href={quickWhatsAppUrl}
