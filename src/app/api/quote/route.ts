@@ -7,6 +7,7 @@ import {
   validateQuoteForm,
 } from "@/lib/quote-schema";
 import { buildWhatsAppUrl, BUSINESS_CONFIG } from "@/lib/config";
+import { insertQuoteSubmission } from "@/lib/db";
 
 // Simple in-memory rate limiter (5 requests per minute per IP)
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -138,7 +139,7 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  const referenceId = `PC-${Date.now().toString(36).toUpperCase()}`;
+  const referenceId = `PG-${Date.now().toString(36).toUpperCase()}`;
   const summaryText = formatQuoteSummaryText(data, photos.length);
   const whatsappUrl = buildWhatsAppUrl(
     `Hello ${BUSINESS_CONFIG.name}, my reference is ${referenceId}.\n\n${summaryText}`
@@ -161,7 +162,20 @@ export async function POST(request: NextRequest) {
     ...data,
   };
 
-  // Persist quote request to data/quotes.json (falling back to /tmp on read-only serverless hosts)
+  // Persist to Neon PostgreSQL when DATABASE_URL is configured
+  if (process.env.DATABASE_URL) {
+    try {
+      await insertQuoteSubmission({
+        referenceId,
+        data,
+        photoNames: photos.map((p) => p.name),
+      });
+    } catch (dbErr) {
+      console.error("[Quote DB Insert Error]", dbErr);
+    }
+  }
+
+  // Also persist quote request to data/quotes.json (falling back to /tmp on read-only serverless hosts)
   const candidatePaths = [
     path.join(process.cwd(), "data", "quotes.json"),
     path.join("/tmp", "quotes.json"),

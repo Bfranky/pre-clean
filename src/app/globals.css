@@ -12,10 +12,10 @@ html {
   outline-offset: 2px;
 }
 
-/* Custom checkbox and radio accent using brand green */
+/* Custom checkbox and radio accent using brand navy */
 input[type="checkbox"],
 input[type="radio"] {
-  accent-color: #0F5C4D;
+  accent-color: #0F2B5B;
 }
 
 .dark input[type="checkbox"],

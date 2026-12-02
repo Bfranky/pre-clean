@@ -1,6 +1,6 @@
 export const BUSINESS_CONFIG = {
-  name: "Pro-Cleaning Service",
-  tagline: "Spotless homes and offices across Lagos, quoted clearly before we start.",
+  name: "PrimeGlow Cleaning",
+  tagline: "Elevating clean. Enhancing your space.",
   city: "Lagos",
   country: "Nigeria",
   phoneDisplay: "+234 810 909 7406",

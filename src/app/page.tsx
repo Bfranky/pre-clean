@@ -95,7 +95,7 @@ export default function HomePage() {
         <section className="mx-auto max-w-[1100px] px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12">
           <div className="grid items-center gap-8 rounded-card border border-brand/20 bg-brand/[0.03] p-6 dark:border-base/20 dark:bg-base/[0.04] sm:p-10 lg:grid-cols-12 lg:gap-10">
             <div className="text-center lg:col-span-6 lg:text-left">
-              <span className="inline-block rounded-full border border-brand/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider dark:border-base/30">
+              <span className="inline-block rounded-full border border-accent/60 bg-accent/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand dark:text-accent">
                 Trusted Cleaning Across {BUSINESS_CONFIG.city}
               </span>
               <h1 className="mt-4 text-[30px] font-bold leading-tight tracking-tight sm:text-[42px]">
@@ -143,7 +143,7 @@ export default function HomePage() {
               <div className="relative overflow-hidden rounded-card border border-brand/20 dark:border-base/20">
                 <Image
                   src="/hero-banner.jpg"
-                  alt="Spotless modern living space cleaned by Pro-Cleaning Service"
+                  alt="Spotless modern living space cleaned by PrimeGlow Cleaning"
                   width={1280}
                   height={720}
                   priority

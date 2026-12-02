@@ -1,10 +1,10 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Two-colour design system per specification:
- * - brand: Deep green (#0F5C4D)
+ * PrimeGlow Cleaning colour system (from brand logo):
+ * - brand: Deep Navy Blue (#0F2B5B)
+ * - accent: Warm Gold (#D4A024)
  * - base: White (#FFFFFF)
- * No third colour is defined so nothing else can be introduced by accident.
  */
 const config: Config = {
   darkMode: "class",
@@ -15,7 +15,8 @@ const config: Config = {
   ],
   theme: {
     colors: {
-      brand: "#0F5C4D",
+      brand: "#0F2B5B",
+      accent: "#D4A024",
       base: "#FFFFFF",
       transparent: "transparent",
       current: "currentColor",
