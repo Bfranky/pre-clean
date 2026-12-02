@@ -81,9 +81,6 @@ export function Header() {
           <a href="/#contact" className="hover:opacity-75">
             Contact
           </a>
-          <a href="/admin" className="hover:opacity-75">
-            Admin
-          </a>
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
