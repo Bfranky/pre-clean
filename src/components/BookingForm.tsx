@@ -64,6 +64,7 @@ export function BookingForm() {
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [submitError, setSubmitError] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
   const [confirmation, setConfirmation] = useState<{
     message: string;
     referenceId: string;
@@ -208,7 +209,7 @@ export function BookingForm() {
     }
   }
 
-  async function handleSubmit(e: FormEvent) {
+  function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setSubmitError("");
 
@@ -219,6 +220,11 @@ export function BookingForm() {
       return;
     }
 
+    setShowPreview(true);
+  }
+
+  async function confirmAndSubmit() {
+    setSubmitError("");
     setIsSubmitting(true);
     try {
       const body = new FormData();
@@ -240,6 +246,7 @@ export function BookingForm() {
       };
 
       if (!response.ok || !result.ok) {
+        setShowPreview(false);
         if (result.errors) {
           setErrors(result.errors);
           scrollToFirstError(result.errors);
@@ -256,6 +263,7 @@ export function BookingForm() {
         photoCount: photos.length,
       });
 
+      setShowPreview(false);
       setConfirmation({
         message: result.message,
         referenceId: result.referenceId ?? "",
@@ -267,6 +275,7 @@ export function BookingForm() {
         window.open(result.whatsappUrl, "_blank", "noopener,noreferrer");
       }
     } catch {
+      setShowPreview(false);
       setSubmitError(
         "Network error while sending your request. Your answers are still here — please try again."
       );
@@ -347,35 +356,14 @@ export function BookingForm() {
     >
       <div className="text-center">
         <span className="inline-block rounded-full border border-accent/60 bg-accent/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider">
-          Takes about 2 minutes
+          2-Minute Quote
         </span>
         <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
           Request your free quote
         </h2>
-        <p className="mx-auto mt-2 max-w-[600px] text-sm opacity-85 sm:text-base">
+        <p className="mt-2 text-sm opacity-80 sm:text-base">
           Fields marked <span className="font-bold">*</span> are required.
-          Once submitted, your request is saved to our booking sheet and opens
-          directly in WhatsApp ({BUSINESS_CONFIG.phoneDisplay}) for a reply
-          within {BUSINESS_CONFIG.responseTimeframe}.
         </p>
-
-        <div className="mt-5 grid grid-cols-5 gap-1.5 text-center text-[11px] font-bold sm:gap-2 sm:text-xs">
-          <div className="rounded-control border border-brand/25 bg-brand/[0.04] px-2 py-2 dark:border-base/25 dark:bg-base/[0.06]">
-            1. Contact *
-          </div>
-          <div className="rounded-control border border-brand/25 bg-brand/[0.04] px-2 py-2 dark:border-base/25 dark:bg-base/[0.06]">
-            2. Property *
-          </div>
-          <div className="rounded-control border border-brand/25 bg-brand/[0.04] px-2 py-2 dark:border-base/25 dark:bg-base/[0.06]">
-            3. Cleaning *
-          </div>
-          <div className="rounded-control border border-brand/25 bg-brand/[0.04] px-2 py-2 dark:border-base/25 dark:bg-base/[0.06]">
-            4. Schedule *
-          </div>
-          <div className="rounded-control border border-brand/25 bg-brand/[0.04] px-2 py-2 dark:border-base/25 dark:bg-base/[0.06]">
-            5. Extras *
-          </div>
-        </div>
       </div>
 
       <form
@@ -1346,47 +1334,6 @@ export function BookingForm() {
           </div>
         </fieldset>
 
-        {/* Explicit Live Summary before submission */}
-        <div className="rounded-card border border-accent/60 bg-accent/10 p-5 text-sm">
-          <h3 className="text-base font-bold">Quote Summary (Review before sending)</h3>
-          <dl className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
-            <div>
-              <dt className="text-xs font-bold uppercase opacity-75">Contact</dt>
-              <dd className="font-bold">
-                {formData.fullName.trim() || "—"} · {formData.phone.trim() || "—"}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-bold uppercase opacity-75">Location</dt>
-              <dd className="font-bold">{formData.location.trim() || "—"}</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-bold uppercase opacity-75">Service</dt>
-              <dd className="font-bold">
-                {formData.cleaningType || "—"} · {formData.propertyType || "—"} (
-                {formData.dirtLevel || "—"} dirt)
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-bold uppercase opacity-75">Schedule</dt>
-              <dd className="font-bold">
-                {formData.preferredDate || "Flexible date"} ·{" "}
-                {formData.preferredTime || "Any time"}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-bold uppercase opacity-75">Extras</dt>
-              <dd className="font-bold">
-                {formData.extras.length > 0 ? formData.extras.join(", ") : "None"}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-bold uppercase opacity-75">Photos</dt>
-              <dd className="font-bold">{photos.length} attached</dd>
-            </div>
-          </dl>
-        </div>
-
         {submitError && (
           <div
             role="alert"
@@ -1399,23 +1346,117 @@ export function BookingForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="min-h-[52px] w-full rounded-control bg-brand px-6 py-3.5 text-lg font-bold text-base transition-opacity hover:opacity-90 disabled:opacity-60 dark:bg-base dark:text-brand"
+          className="min-h-[52px] w-full rounded-control bg-brand px-6 py-3.5 text-lg font-bold text-base shadow-sm transition-opacity hover:opacity-90 disabled:opacity-60 dark:bg-base dark:text-brand"
         >
-          {isSubmitting
-            ? "Saving & opening WhatsApp..."
-            : "Submit Quote & Open WhatsApp"}
+          Review &amp; Submit
         </button>
 
-        <p className="text-center text-sm opacity-80">
-          Saves your request to {BUSINESS_CONFIG.name} and opens WhatsApp (
-          {BUSINESS_CONFIG.phoneDisplay}) with your full summary.
-        </p>
-
-        <p className="text-center text-sm opacity-80">
-          Privacy note: Your phone number and photos are used only to prepare
-          your quote and coordinate your clean. Photos are deleted after 90 days.
+        <p className="text-center text-xs opacity-75 sm:text-sm">
+          You will preview your details before sending.
         </p>
       </form>
+
+      {/* Preview & Confirmation Popup Modal */}
+      {showPreview && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="preview-modal-title"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-brand/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+        >
+          <div className="max-h-[90vh] w-full max-w-[540px] overflow-y-auto rounded-t-card border border-brand/20 bg-base p-6 text-brand shadow-2xl dark:border-base/20 dark:bg-brand dark:text-base sm:rounded-card sm:p-8">
+            <div className="flex items-start justify-between gap-4 border-b border-brand/15 pb-4 dark:border-base/15">
+              <div>
+                <span className="inline-block rounded-full border border-accent/60 bg-accent/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider">
+                  Confirm Details
+                </span>
+                <h3
+                  id="preview-modal-title"
+                  className="mt-2 text-xl font-bold sm:text-2xl"
+                >
+                  Review your booking
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPreview(false)}
+                aria-label="Close preview"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control border border-brand/25 text-lg font-bold hover:bg-brand/5 dark:border-base/25 dark:hover:bg-base/10"
+              >
+                ×
+              </button>
+            </div>
+
+            <dl className="mt-4 divide-y divide-brand/10 text-sm dark:divide-base/10">
+              <div className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row sm:gap-4">
+                <dt className="font-bold opacity-75">Name</dt>
+                <dd className="font-bold sm:text-right">{formData.fullName.trim()}</dd>
+              </div>
+              <div className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row sm:gap-4">
+                <dt className="font-bold opacity-75">Phone</dt>
+                <dd className="font-bold sm:text-right">
+                  {formData.phone.trim()}
+                  {formData.email.trim() ? ` · ${formData.email.trim()}` : ""}
+                </dd>
+              </div>
+              <div className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row sm:gap-4">
+                <dt className="font-bold opacity-75">Location</dt>
+                <dd className="font-bold sm:text-right">{formData.location.trim()}</dd>
+              </div>
+              <div className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row sm:gap-4">
+                <dt className="font-bold opacity-75">Service</dt>
+                <dd className="font-bold sm:text-right">
+                  {formData.cleaningType} · {formData.propertyType} ({formData.dirtLevel} dirt)
+                </dd>
+              </div>
+              <div className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row sm:gap-4">
+                <dt className="font-bold opacity-75">Schedule</dt>
+                <dd className="font-bold sm:text-right">
+                  {formData.preferredDate || "Flexible date"} ·{" "}
+                  {formData.preferredTime || "Any time"}
+                </dd>
+              </div>
+              {formData.extras.length > 0 && (
+                <div className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row sm:gap-4">
+                  <dt className="font-bold opacity-75">Extras</dt>
+                  <dd className="font-bold sm:text-right">{formData.extras.join(", ")}</dd>
+                </div>
+              )}
+              {photos.length > 0 && (
+                <div className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row sm:gap-4">
+                  <dt className="font-bold opacity-75">Photos</dt>
+                  <dd className="font-bold sm:text-right">{photos.length} attached</dd>
+                </div>
+              )}
+              {formData.notes.trim() && (
+                <div className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row sm:gap-4">
+                  <dt className="font-bold opacity-75">Notes</dt>
+                  <dd className="font-bold sm:text-right">{formData.notes.trim()}</dd>
+                </div>
+              )}
+            </dl>
+
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row-reverse">
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => void confirmAndSubmit()}
+                className="min-h-[48px] w-full rounded-control bg-brand px-5 py-3 font-bold text-base transition-opacity hover:opacity-90 disabled:opacity-60 dark:bg-base dark:text-brand"
+              >
+                {isSubmitting ? "Sending..." : "Confirm & Send"}
+              </button>
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => setShowPreview(false)}
+                className="min-h-[48px] w-full rounded-control border border-brand/30 px-5 py-3 font-bold hover:bg-brand/5 dark:border-base/30 dark:hover:bg-base/10"
+              >
+                Edit details
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

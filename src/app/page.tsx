@@ -8,76 +8,63 @@ const STEPS = [
   {
     number: "01",
     title: "Tell us",
-    description:
-      "Fill in the 2-minute form with your area, property type, and the kind of clean you need.",
+    description: "Share your property, cleaning type, and preferred date.",
   },
   {
     number: "02",
-    title: "Show us",
-    description:
-      "Add quick photos of the rooms if you can. We send a clear, honest quote within 2 hours.",
+    title: "Get your quote",
+    description: "Receive a clear upfront price within 2 hours.",
   },
   {
     number: "03",
     title: "We clean",
-    description:
-      "Approve the price, pick your time, and our trained team arrives with equipment and supplies.",
+    description: "Our vetted team arrives on time with full supplies.",
   },
 ];
 
 const SERVICES = [
   {
-    title: "Home cleaning",
-    description:
-      "Routine or one-off cleaning for flats, duplexes, and self-contained rooms.",
+    title: "Residential cleaning",
+    description: "Flats, duplexes, and self-contained homes.",
   },
   {
-    title: "Office cleaning",
-    description:
-      "Desks, washrooms, reception areas, and shared spaces kept spotless for your team.",
+    title: "Office & commercial",
+    description: "Workspaces, washrooms, and reception areas.",
   },
   {
     title: "Deep cleaning",
-    description:
-      "Top-to-bottom scrubbing for kitchens, bathrooms, tiles, fans, and hard-to-reach corners.",
+    description: "Kitchens, bathrooms, tiles, and hard-to-reach spots.",
   },
   {
-    title: "Move-in / move-out cleaning",
-    description:
-      "Full sanitising before you unpack or hand over keys to a landlord or new tenant.",
+    title: "Move-in / move-out",
+    description: "Full sanitising before you unpack or hand over keys.",
   },
   {
-    title: "Post-construction cleaning",
-    description:
-      "Safe removal of cement dust, paint spots, and builder debris after renovation.",
+    title: "Post-construction",
+    description: "Cement dust, paint spots, and builder debris removal.",
   },
   {
-    title: "Compound and outdoor cleaning",
-    description:
-      "Sweeping, pressure washing, and clearing paved yards, balconies, and gates.",
+    title: "Compound & outdoor",
+    description: "Paved yards, balconies, and gates.",
   },
 ];
 
 const TRUST_POINTS = [
   {
-    title: "Vetted and trained cleaners",
-    description:
-      "Every cleaner is background-checked, trained on our checklist, and supervised.",
+    title: "Vetted & trained team",
+    description: "Background-checked cleaners working to a clear checklist.",
   },
   {
-    title: "Clear quote before any work starts",
-    description:
-      "No surprise charges at the door. You agree to the full price upfront.",
+    title: "Upfront pricing",
+    description: "You approve the full quote before we start.",
   },
   {
-    title: "Own equipment and cleaning products",
-    description:
-      "We bring vacuums, mops, and safe cleaning solutions unless you prefer yours.",
+    title: "Supplies included",
+    description: "We bring eco-friendly products and equipment.",
   },
   {
-    title: "Flexible scheduling, including weekends",
-    description:
-      "Book morning or afternoon slots during the week or on Saturdays.",
+    title: "Flexible slots",
+    description: "Available Mon – Sat, plus Sunday by appointment.",
   },
 ];
 
@@ -99,11 +86,10 @@ export default function HomePage() {
                 Trusted Cleaning Across {BUSINESS_CONFIG.city}
               </span>
               <h1 className="mt-4 text-[30px] font-bold leading-tight tracking-tight sm:text-[42px]">
-                Reliable home &amp; office cleaning, quoted clearly before we start.
+                Spotless homes &amp; offices across {BUSINESS_CONFIG.city}.
               </h1>
-              <p className="mx-auto mt-4 max-w-[560px] opacity-85 lg:mx-0">
-                {BUSINESS_CONFIG.tagline} Serving homeowners, tenants,
-                landlords, and offices across {BUSINESS_CONFIG.city}.
+              <p className="mx-auto mt-3 max-w-[500px] opacity-85 lg:mx-0">
+                {BUSINESS_CONFIG.tagline} Clear upfront quotes in 2 hours.
               </p>
 
               <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
@@ -306,37 +292,14 @@ export default function HomePage() {
 
       {/* 9. Footer */}
       <footer className="border-t border-brand/20 py-8 dark:border-base/20">
-        <div className="mx-auto flex max-w-[1040px] flex-col items-center justify-between gap-4 px-4 text-sm sm:flex-row sm:px-6">
+        <div className="mx-auto flex max-w-[1040px] flex-col items-center justify-between gap-2 px-4 text-center text-sm sm:flex-row sm:px-6 sm:text-left">
           <p className="font-bold">
             © {new Date().getFullYear()} {BUSINESS_CONFIG.name}. All rights
             reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-5 font-bold">
-            <a
-              href={BUSINESS_CONFIG.socialLinks.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:opacity-80"
-            >
-              Instagram
-            </a>
-            <a
-              href={BUSINESS_CONFIG.socialLinks.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:opacity-80"
-            >
-              Facebook
-            </a>
-            <a
-              href={BUSINESS_CONFIG.googleBusinessProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:opacity-80"
-            >
-              Google Business Profile
-            </a>
-          </div>
+          <p className="text-xs opacity-75">
+            {BUSINESS_CONFIG.city}, {BUSINESS_CONFIG.country}
+          </p>
         </div>
       </footer>
     </div>

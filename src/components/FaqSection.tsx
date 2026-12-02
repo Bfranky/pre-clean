@@ -12,31 +12,30 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How is the price decided?",
     answer:
-      "Your quote depends on property size, current level of dirt, type of cleaning, and any extras you add. You always get a clear price before we start.",
+      "Based on property size, dirt level, cleaning type, and extras—always agreed upfront.",
   },
   {
-    question: "Do I need to provide water and electricity?",
+    question: "Do I need to provide water and power?",
     answer:
-      "Please tell us in the form whether borehole, well, or power is available. If water or power is limited, our team plans ahead and brings what is needed.",
+      "Let us know in the form so our team plans ahead if water or power is limited.",
   },
   {
     question: "How soon can you come?",
     answer:
-      "We respond within 2 hours during working hours. Urgent jobs can often be scheduled within 24 to 48 hours depending on your area.",
+      "We quote within 2 hours and can usually schedule within 24–48 hours.",
   },
   {
     question: "What areas do you cover?",
-    answer: `We currently serve ${BUSINESS_CONFIG.serviceAreas}. Ask us on WhatsApp if your street is nearby.`,
+    answer: `${BUSINESS_CONFIG.serviceAreas}.`,
   },
   {
     question: "How do I pay?",
-    answer:
-      "You can pay by bank transfer or cash. Payment terms are confirmed clearly with your quote before the clean begins.",
+    answer: "Bank transfer or cash, confirmed clearly with your quote.",
   },
   {
-    question: "What if I am not happy with the result?",
+    question: "What if something is missed?",
     answer:
-      "Tell the team lead before they leave or message us within 24 hours. We will come back to fix any missed spot at no extra charge.",
+      "Message us within 24 hours and we will fix any missed spot at no extra charge.",
   },
 ];
 
